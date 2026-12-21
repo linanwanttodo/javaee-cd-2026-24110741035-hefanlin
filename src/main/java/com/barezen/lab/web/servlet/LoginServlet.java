@@ -21,6 +21,8 @@ public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // 被登录过滤器拦截后会把原地址放在 back 参数上，回填到登录表单供登录成功后跳回
+        request.setAttribute("back", WebUtil.safeBack(request, request.getParameter("back"), ""));
         request.getRequestDispatcher("/WEB-INF/views/auth/login.jsp").forward(request, response);
     }
 
@@ -35,9 +37,8 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("user", user);
             // 会话固定防护：换发 Session ID
             request.changeSessionId();
-            String target = (back == null || back.isEmpty()
-                    || !back.startsWith("/") || back.startsWith("//"))
-                    ? "/equipment" : back;
+            // back 必须是站内路径，避免被构造为跳转到外部站点
+            String target = WebUtil.safeBack(request, back, "/equipment");
             response.sendRedirect(request.getContextPath() + target);
         } catch (ServiceException e) {
             request.setAttribute("error", e.getMessage());

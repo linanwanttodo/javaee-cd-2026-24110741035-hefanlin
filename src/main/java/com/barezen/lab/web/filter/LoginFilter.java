@@ -38,8 +38,8 @@ public class LoginFilter implements Filter {
 
         HttpSession session = request.getSession(false);
         if (session == null || session.getAttribute("user") == null) {
-            // 记录原始地址，登录成功后跳回
-            String back = request.getRequestURI() + (request.getQueryString() == null ? "" : "?" + request.getQueryString());
+            // 记录去掉 contextPath 的原始地址，登录成功后由 LoginServlet 拼回上下文路径
+            String back = path + (request.getQueryString() == null ? "" : "?" + request.getQueryString());
             response.sendRedirect(request.getContextPath() + "/login?back=" + java.net.URLEncoder.encode(back, "UTF-8"));
             return;
         }

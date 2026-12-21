@@ -33,4 +33,21 @@ public final class WebUtil {
         return request.getContextPath() + path
                 + (msg == null ? "" : "?msg=" + URLEncoder.encode(msg, "UTF-8"));
     }
+
+    /** 登录后跳转校验：只允许站内相对路径，防止 back 参数被利用为开放重定向 */
+    public static String safeBack(HttpServletRequest request, String back, String fallback) {
+        if (back == null) {
+            return fallback;
+        }
+        String target = back.trim();
+        String ctx = request.getContextPath();
+        if (!ctx.isEmpty() && target.startsWith(ctx + "/")) {
+            target = target.substring(ctx.length());
+        }
+        if (target.isEmpty() || !target.startsWith("/") || target.startsWith("//")
+                || target.contains("\\") || target.contains("://")) {
+            return fallback;
+        }
+        return target;
+    }
 }
