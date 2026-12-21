@@ -45,10 +45,11 @@ public class Loan {
     public Timestamp getCreatedAt() { return createdAt; }
     public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
 
-    /** 逾期天数：已归还按应还到归还计算，未归还按应还到当前计算 */
+    /** 逾期天数：已归还按应还到归还计算，未归还按应还到当前计算（库里不存 OVERDUE 状态） */
     public long getOverdueDays() {
         Timestamp deadline = returnTime != null ? returnTime : new Timestamp(System.currentTimeMillis());
-        if (!"OVERDUE".equals(status) && (returnTime != null || deadline.before(dueTime))) {
+        // 未归还且尚未超过应还时间时不算逾期；已归还则按实际归还时间与应还时间比较
+        if (returnTime == null && deadline.before(dueTime)) {
             return 0;
         }
         long diff = deadline.getTime() - dueTime.getTime();
