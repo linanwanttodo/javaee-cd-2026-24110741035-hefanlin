@@ -18,7 +18,8 @@ public class AuthService {
         if (password == null || password.isEmpty()) {
             throw new ServiceException("密码不能为空");
         }
-        User user = userDao.findByUsername(username);
+        // 与注册一致先去除首尾空格，避免用户复制用户名时多出空格导致登录失败
+        User user = userDao.findByUsername(username.trim());
         boolean ok;
         try {
             ok = user != null && BCrypt.checkpw(password, user.getPassword());

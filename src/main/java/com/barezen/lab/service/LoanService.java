@@ -40,7 +40,13 @@ public class LoanService {
         loan.setDueTime(parseDueTime(dueTimeStr, e.getId()));
         loan.setPurpose(purpose == null || purpose.trim().isEmpty() ? null : purpose.trim());
         loan.setStatus("ACTIVE");
-        loanDao.save(loan);
+        try {
+            loanDao.save(loan);
+        } catch (RuntimeException ex) {
+            // 写入借用记录失败时补偿恢复库存，避免出现“库存已扣但没有借用单”
+            equipmentDao.changeAvailable(equipmentId, 1);
+            throw ex;
+        }
     }
 
     /** 应还时间：datetime-local 提交（yyyy-MM-dd'T'HH:mm），非法或未填默认 7 天后 */
@@ -86,6 +92,7 @@ public class LoanService {
     }
 
     public List<Loan> recent(int limit) {
-        return loanDao.findRecent(limit);
+        // LIMIT 由 DAO 拼接进 SQL，这里限制范围避免异常参数影响查询
+        return loanDao.findRecent(Math.max(1, Math.min(limit, 50)));
     }
 }
