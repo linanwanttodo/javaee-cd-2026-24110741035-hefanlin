@@ -4,6 +4,7 @@ import com.barezen.lab.dao.LabDao;
 import com.barezen.lab.dao.UserDao;
 import com.barezen.lab.entity.Lab;
 import com.barezen.lab.entity.User;
+import com.barezen.lab.util.DBUtil;
 import org.mindrot.jbcrypt.BCrypt;
 
 import javax.servlet.ServletContextEvent;
@@ -21,7 +22,7 @@ public class DataSeedListener implements ServletContextListener {
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
-        try (Connection conn = com.barezen.lab.util.DBUtil.getConnection(); Statement st = conn.createStatement()) {
+        try (Connection conn = DBUtil.getConnection(); Statement st = conn.createStatement()) {
             st.executeUpdate("CREATE TABLE IF NOT EXISTS users ("
                     + "id BIGINT NOT NULL AUTO_INCREMENT, username VARCHAR(50) NOT NULL, "
                     + "password VARCHAR(100) NOT NULL, name VARCHAR(50) NULL, "

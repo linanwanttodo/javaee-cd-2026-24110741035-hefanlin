@@ -1,5 +1,6 @@
 package com.barezen.lab.web.servlet;
 
+import com.barezen.lab.entity.User;
 import com.barezen.lab.exception.ServiceException;
 import com.barezen.lab.service.LoanService;
 import com.barezen.lab.web.WebUtil;
@@ -49,17 +50,18 @@ public class LoanServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String back = request.getParameter("back");
-        String target = (back == null || back.isEmpty()) ? "/equipment" : back;
+        // 回跳地址只接受站内路径，防止表单被篡改后跳到外部站点
+        String target = WebUtil.safeBack(request, back, "/equipment");
         try {
-            WebUtil.currentUser(request); // 受保护路径必有用户
+            User user = WebUtil.currentUser(request); // 受保护路径必有用户
             String action = request.getParameter("action");
             if ("borrow".equals(action)) {
-                loanService.borrow(WebUtil.currentUser(request),
+                loanService.borrow(user,
                         Long.parseLong(request.getParameter("equipmentId")),
                         request.getParameter("dueTime"), request.getParameter("purpose"));
                 response.sendRedirect(WebUtil.redirect(request, target, "借用成功，请在「我的借用」中查看"));
             } else if ("return".equals(action)) {
-                loanService.giveBack(WebUtil.currentUser(request), Long.parseLong(request.getParameter("id")));
+                loanService.giveBack(user, Long.parseLong(request.getParameter("id")));
                 response.sendRedirect(WebUtil.redirect(request, target, "归还成功"));
             } else {
                 throw new ServiceException("未知的操作：" + action);
