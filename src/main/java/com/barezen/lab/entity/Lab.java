@@ -8,6 +8,7 @@ public class Lab {
     private String name;
     private String location;
     private Timestamp createdAt;
+    /** 派生字段：实验室下设备数量，由 DAO 子查询统计，用于删除保护 */
     private int equipmentCount;
 
     public Long getId() { return id; }

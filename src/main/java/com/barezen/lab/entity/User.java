@@ -6,6 +6,7 @@ import java.sql.Timestamp;
 public class User {
     private Long id;
     private String username;
+    /** 仅保存 BCrypt 哈希；登录成功后会被清空再放入 Session，避免哈希暴露 */
     private String password;
     private String name;
     private String role;

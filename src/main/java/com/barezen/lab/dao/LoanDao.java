@@ -27,12 +27,13 @@ public class LoanDao {
         return query(SELECT_SQL + "ORDER BY l.id DESC", null);
     }
 
-    /** 逾期列表：借用中且已过应还时间 */
+    /** 逾期列表：借用中且已过应还时间（实时比较，不依赖定时任务改状态） */
     public List<Loan> findOverdue() {
         return query(SELECT_SQL + "WHERE l.status = 'ACTIVE' AND l.due_time < NOW() ORDER BY l.due_time", null);
     }
 
     public List<Loan> findRecent(int limit) {
+        // limit 由上层限制为 1-50 的整数，这里拼接数值不涉及用户输入
         return query(SELECT_SQL + "ORDER BY l.id DESC LIMIT " + limit, null);
     }
 
@@ -64,6 +65,7 @@ public class LoanDao {
 
     /** 归还：写归还时间，并把状态置为 RETURNED */
     public void returnLoan(Long id) {
+        // AND return_time IS NULL 让重复归还的第二次更新命中 0 行，防止库存被重复恢复
         String sql = "UPDATE loans SET return_time = NOW(), status = 'RETURNED' WHERE id = ? AND return_time IS NULL";
         Connection conn = null;
         PreparedStatement st = null;

@@ -11,6 +11,7 @@ public class Equipment {
     private String name;
     private String category;
     private String status;
+    /** 总量；available 为当前可借数量，需满足 0 <= available <= total */
     private int total;
     private int available;
     private double deposit;

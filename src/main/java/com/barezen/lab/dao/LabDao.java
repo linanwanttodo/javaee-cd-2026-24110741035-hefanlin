@@ -13,6 +13,7 @@ import java.util.List;
 public class LabDao {
 
     public List<Lab> findAll() {
+        // equipment_count 为派生字段，用于删除前校验“实验室下有设备不可删”
         String sql = "SELECT l.*, (SELECT COUNT(*) FROM equipments e WHERE e.lab_id = l.id) AS equipment_count "
                 + "FROM labs l ORDER BY l.id";
         Connection conn = null;

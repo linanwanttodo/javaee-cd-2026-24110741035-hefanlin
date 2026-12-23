@@ -14,6 +14,7 @@ public class EquipmentDao {
 
     /** 动态条件查询：实验室 / 类别 / 状态 / 关键字（ PreparedStatement 参数化，无 SQL 注入） */
     public List<Equipment> search(Long labId, String category, String status, String keyword) {
+        // 条件只拼接占位符 SQL 片段，值统一放入 params 后绑定，用户输入不参与 SQL 文本拼接
         StringBuilder sql = new StringBuilder(
                 "SELECT e.*, l.name AS lab_name FROM equipments e LEFT JOIN labs l ON e.lab_id = l.id WHERE 1=1");
         List<Object> params = new ArrayList<>();
@@ -146,6 +147,7 @@ public class EquipmentDao {
 
     /** 库存增减：delta 为正恢复库存，为负扣减库存；可借为 0 时状态置维护中 */
     public void changeAvailable(Long id, int delta) {
+        // 在一条 UPDATE 内同时改库存与状态，避免先查后改之间被其他请求插入导致状态不一致
         String sql = "UPDATE equipments SET available = available + ?, "
                 + "status = CASE WHEN available + ? > 0 THEN 'AVAILABLE' ELSE 'MAINTENANCE' END WHERE id = ?";
         Connection conn = null;

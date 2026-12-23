@@ -9,7 +9,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
-/** 用户 DAO：JDBC PreparedStatement 访问 users 表 */
+/** 用户 DAO：JDBC PreparedStatement 访问 users 表；password 列只存 BCrypt 哈希 */
 public class UserDao {
 
     public User findByUsername(String username) {

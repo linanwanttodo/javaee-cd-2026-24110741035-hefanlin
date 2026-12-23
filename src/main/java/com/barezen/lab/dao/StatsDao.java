@@ -86,6 +86,7 @@ public class StatsDao {
         }
     }
 
+    /** 单值聚合查询公用方法；SUM 类查询在 SQL 中使用 COALESCE 避免空表返回 NULL */
     private int scalar(String sql) {
         Connection conn = null;
         PreparedStatement st = null;
