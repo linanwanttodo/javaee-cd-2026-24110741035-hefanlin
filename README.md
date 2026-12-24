@@ -2,7 +2,7 @@
 
 基于 **JavaEE 8（`javax.*`）+ Tomcat 9 + JSP/JSTL + 原生 JDBC + MySQL 8** 的校园实验室设备借用管理平台，覆盖**设备 / 借用 / 归还 / 逾期提醒**四大核心功能，支持学生与管理员两种角色。
 
-> 课程设计仓库：`javaee-cd-2026-24110741035-hefanlin`（学号 24110741035 / 何帆林）。
+> 课程设计仓库：`javaee-cd-2026-24110741035-hefanlin`（学号 24110741035 / 何凡林）。
 > 技术基线纪律：本项目固定使用 JavaEE 8（`javax.servlet.*`）、Tomcat 9、JDK 8/11、Maven 3.8+、MySQL 8；**不引入** Jakarta EE 9+ / Tomcat 10+，仓库中不出现 `jakarta.*` 包名。
 
 ---
@@ -120,6 +120,7 @@ docker compose up -d    # 同时启动 MySQL8 与 Tomcat9，首次启动自动�
 ├─ pom.xml                        # war 打包，JavaEE8 基线（javax.* / JDK 1.8）
 ├─ db/init.sql                    # 建库建表 + 演示数据（可重复执行）
 ├─ AI_LOG.md                     # AI 协作留痕（工具、逐阶段、未采纳建议、诚信声明）
+├─ docs/                        # 需求/架构/接口/测试文档 + 答辩PPT
 ├─ Dockerfile                     # 应用镜像（Tomcat 9 + war）
 ├─ docker-compose.yml             # MySQL8 + Tomcat9 一键启动
 ├─ DEPLOY.md                     # 从零部署文档（含故障排查）
@@ -153,6 +154,7 @@ docker compose up -d    # 同时启动 MySQL8 与 Tomcat9，首次启动自动�
 | [接口清单](docs/接口清单.docx) | 全部 Servlet 路径、参数、返回与错误处理 |
 | [测试报告](docs/测试报告.docx) | 构建验证、启动冒烟、功能与异常用例、未覆盖路径与风险 |
 | [AI_LOG](AI_LOG.md) | AI 工具使用范围、逐阶段留痕、未采纳建议与学术诚信说明 |
+| [答辩PPT](docs/答辩PPT.pptx) | 答辩陈述与系统演示走查（10 页，含系统截图） |
 
 ---
 
