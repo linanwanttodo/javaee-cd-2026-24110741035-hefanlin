@@ -34,7 +34,7 @@ CREATE TABLE IF NOT EXISTS equipments (
     lab_id      BIGINT        NULL COMMENT '所属实验室',
     name        VARCHAR(100)  NOT NULL COMMENT '设备名称',
     category    VARCHAR(50)   NOT NULL COMMENT '类别',
-    status      VARCHAR(20)   NOT NULL DEFAULT 'AVAILABLE' COMMENT '状态',
+    status      VARCHAR(20)   NOT NULL DEFAULT 'AVAILABLE' COMMENT '状态：AVAILABLE 可借用 / MAINTENANCE 维护中（可借数为 0 时自动置维护中，归还恢复后自动转回 AVAILABLE）',
     total       INT           NOT NULL DEFAULT 1 COMMENT '总数',
     available   INT           NOT NULL DEFAULT 1 COMMENT '可借数量',
     deposit     DECIMAL(10,2) NULL COMMENT '押金（元）',

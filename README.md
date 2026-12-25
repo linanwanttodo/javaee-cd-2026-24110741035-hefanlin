@@ -28,7 +28,7 @@
 - **JDK 8 或 11**（`maven.compiler` 按 1.8 编译，Tomcat 9 可直接运行）
 - **Apache Tomcat 9.x**（Java EE 8 / `javax.servlet` 4.0，禁止 Tomcat 10/11）
 - **原生 Servlet + JSP/JSTL 1.2**（`c:forEach` / `c:if` / `fmt:formatDate` 服务端渲染，无前端框架）
-- **原生 JDBC + `PreparedStatement`**（无 ORM / 无连接池，防 SQL 注入）
+- **原生 JDBC + `PreparedStatement`**（无 ORM / 无连接池）：全部 5 个 DAO 的查询与更新均使用参数绑定（`setString/setLong/setObject`），动态筛选条件仅拼接 SQL 骨架、参数值一律占位符传入，无字符串拼接注入点
 - **MySQL 8**（`utf8mb4`，库名 `lab_equipment`）
 - **jBCrypt 0.4**（密码哈希存储，不落明文）
 - 部署：war 包手动部署 / IDEA / **Docker Compose 一键**（MySQL 8 + Tomcat 9）

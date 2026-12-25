@@ -13,6 +13,7 @@
 **使用分级（按课程 L1/L2/L3 规范）**
 - **L1 自由使用**：代码补全、语法与 API 查询、报错解释、注释与文档润色、单元测试骨架生成——无需逐条记录
 - **L2 须声明**：架构方案比选、需求拆解与用例补全、数据库与接口设计草案、核心业务规则与算法生成、重构方案——已在本文逐条记录
+  - 数据库事务设计的取舍过程：曾考虑引入 `@Transactional` 声明式事务（需 Spring 容器），因课程基线为原生 Servlet 而放弃；改为在 `LoanService.borrow()/giveBack()` 方法内手工编排「校验 → 库存增减 → 记录写库」的顺序，归还 SQL 以 `WHERE return_time IS NULL` 条件保证幂等，防重复归还
 - **L3 禁止**：整包提交 AI 生成的完整项目；伪造运行结果、测试数据与缺陷记录——本项目未发生
 
 ## 3. 逐阶段留痕
@@ -25,7 +26,7 @@
 | 4 认证与权限 | 完成登录注册与会话管理 | 生成 AuthService、LoginFilter、LoginServlet、RegisterServlet | 确认 BCrypt 校验、会话固定防护（changeSessionId）、权限拦截逻辑 |
 | 5 设备与实验室 | 实现设备 CRUD 与实验室管理 | 生成 EquipmentService、LabService、EquipmentServlet、LabServlet | 核对业务规则（可借数≤总数、实验室有设备不能删除）、库存事务一致性 |
 | 6 借用与归还 | 实现借用归还业务流程 | 生成 LoanService、LoanServlet、MineLoanServlet、借用/归还/逾期 JSP | 确认库存扣减与恢复、逾期动态判定（due_time < NOW()）、默认 7 天期限 |
-| 7 统计与管理 | 完成后台总览仪表盘 | 生成 StatsService、StatsServlet、StatsDao、dashboard.jsp | 核对统计指标（8 项）与分布查询 SQL、管理员权限拦截 |
+| 7 统计与管理 | 完成后台总览仪表盘 | 生成 StatsService、StatsServlet、StatsDao 的 SQL 聚合查询（COUNT/SUM/GROUP BY 分布统计）、dashboard.jsp 统计图表渲染与最近借用/逾期 TOP 列表 | 核对 8 项统计指标与聚合 SQL 口径、COALESCE 空值处理、管理员权限拦截 |
 | 8 前端与样式 | 完成 JSP 视图与 CSS | 生成 16 个 JSP 页面（登录/注册/设备/借用/实验室/用户/统计/错误页）与 style.css | 确认 JSTL 标签库、EL 表达式、XSS 转义、响应式布局 |
 | 9 部署与文档 | 编写部署文档与容器配置 | 起草 DEPLOY.md、README.md、Dockerfile、docker-compose.yml | 确认部署步骤可复现、Docker 多阶段构建、冒烟测试通过 |
 | 10 文档整理 | 按考核要求编写项目文档 | 依据《考核大纲》《设计方案》起草需求规格、架构与数据库设计、接口清单、测试报告 | 确认文档范围与代码一致性，未采用原复制部署脚本的计划 |
