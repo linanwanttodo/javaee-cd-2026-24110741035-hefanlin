@@ -26,7 +26,7 @@
 | 4 认证与权限 | 完成登录注册与会话管理 | 生成 AuthService、LoginFilter、LoginServlet、RegisterServlet | 确认 BCrypt 校验、会话固定防护（changeSessionId）、权限拦截逻辑 |
 | 5 设备与实验室 | 实现设备 CRUD 与实验室管理 | 生成 EquipmentService、LabService、EquipmentServlet、LabServlet | 核对业务规则（可借数≤总数、实验室有设备不能删除）、库存事务一致性 |
 | 6 借用与归还 | 实现借用归还业务流程 | 生成 LoanService、LoanServlet、MineLoanServlet、借用/归还/逾期 JSP | 确认库存扣减与恢复、逾期动态判定（due_time < NOW()）、默认 7 天期限 |
-| 7 统计与管理 | 完成后台总览仪表盘 | 生成 StatsService、StatsServlet、StatsDao 的 SQL 聚合查询（COUNT/SUM/GROUP BY 分布统计）、dashboard.jsp 统计图表渲染与最近借用/逾期 TOP 列表 | 核对 8 项统计指标与聚合 SQL 口径、COALESCE 空值处理、管理员权限拦截 |
+| 7 统计与管理 | 完成后台总览仪表盘 | 生成 StatsService、StatsServlet、StatsDao 的 SQL 聚合查询（COUNT/SUM/GROUP BY 分布统计）、dashboard.jsp 统计图表渲染（JSTL `<c:forEach>` 循环 + 纯 CSS 宽度百分比横向条形图，无 Chart.js 等任何图表库，样式见 style.css 的 .bar-track/.bar）与最近借用/逾期 TOP 列表 | 核对 8 项统计指标与聚合 SQL 口径、COALESCE 空值处理、图表宽度占比计算、管理员权限拦截 |
 | 8 前端与样式 | 完成 JSP 视图与 CSS | 生成 16 个 JSP 页面（登录/注册/设备/借用/实验室/用户/统计/错误页）与 style.css | 确认 JSTL 标签库、EL 表达式、XSS 转义、响应式布局 |
 | 9 部署与文档 | 编写部署文档与容器配置 | 起草 DEPLOY.md、README.md、Dockerfile、docker-compose.yml | 确认部署步骤可复现、Docker 多阶段构建、冒烟测试通过 |
 | 10 文档整理 | 按考核要求编写项目文档 | 依据《考核大纲》《设计方案》起草需求规格、架构与数据库设计、接口清单、测试报告 | 确认文档范围与代码一致性，未采用原复制部署脚本的计划 |

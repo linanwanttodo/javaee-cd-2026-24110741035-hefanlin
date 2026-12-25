@@ -91,6 +91,8 @@ $CATALINA_HOME/bin/startup.sh      # Windows: startup.bat
 ```bash
 docker compose up -d    # 同时启动 MySQL8 与 Tomcat9，首次启动自动建库建表
 # 浏览器打开 http://localhost:8080/demo
+
+docker compose down     # 停止并移除容器（数据卷保留，下次 up 数据还在）
 ```
 
 ### 5. 登录账号
