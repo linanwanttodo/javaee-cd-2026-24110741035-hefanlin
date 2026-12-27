@@ -1,6 +1,7 @@
 package com.barezen.lab.service;
 
 import com.barezen.lab.dao.EquipmentDao;
+import com.barezen.lab.dao.LoanDao;
 import com.barezen.lab.entity.Equipment;
 import com.barezen.lab.exception.ServiceException;
 
@@ -10,6 +11,7 @@ import java.util.List;
 public class EquipmentService {
 
     private final EquipmentDao equipmentDao = new EquipmentDao();
+    private final LoanDao loanDao = new LoanDao();
 
     public List<Equipment> search(Long labId, String category, String status, String keyword) {
         return equipmentDao.search(labId, category, status, keyword);
@@ -51,6 +53,10 @@ public class EquipmentService {
         Equipment e = equipmentDao.findById(id);
         if (e == null) {
             throw new ServiceException("设备不存在");
+        }
+        int loanCount = loanDao.countByEquipment(id);
+        if (loanCount > 0) {
+            throw new ServiceException("该设备存在 " + loanCount + " 条借用记录，不能删除");
         }
         equipmentDao.deleteById(id);
     }

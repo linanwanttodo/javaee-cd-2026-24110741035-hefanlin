@@ -90,6 +90,26 @@ public class LoanDao {
         return count("WHERE l.status = 'ACTIVE' AND l.due_time < NOW()");
     }
 
+    /** 统计某台设备的借用记录总数（含已归还），用于删除设备前的外键保护校验 */
+    public int countByEquipment(Long equipmentId) {
+        String sql = "SELECT COUNT(*) FROM loans WHERE equipment_id = ?";
+        Connection conn = null;
+        PreparedStatement st = null;
+        ResultSet rs = null;
+        try {
+            conn = DBUtil.getConnection();
+            st = conn.prepareStatement(sql);
+            st.setLong(1, equipmentId);
+            rs = st.executeQuery();
+            rs.next();
+            return rs.getInt(1);
+        } catch (Exception e) {
+            throw new RuntimeException("统计设备借用记录失败", e);
+        } finally {
+            DBUtil.close(rs, st, conn);
+        }
+    }
+
     private int count(String where) {
         Connection conn = null;
         PreparedStatement st = null;

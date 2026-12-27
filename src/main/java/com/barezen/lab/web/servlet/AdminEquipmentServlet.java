@@ -114,6 +114,14 @@ public class AdminEquipmentServlet extends HttpServlet {
         while (t.getCause() != null) {
             t = t.getCause();
         }
-        return t.getMessage() == null ? "操作失败" : t.getMessage();
+        String msg = t.getMessage();
+        if (msg == null) {
+            return "操作失败";
+        }
+        // 并发场景下业务校验可能被绕过，此处把数据库外键的英文报错转为友好提示
+        if (msg.contains("foreign key") || msg.contains("constraint fails")) {
+            return "该设备存在关联借用记录，不能删除";
+        }
+        return msg;
     }
 }
